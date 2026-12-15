@@ -25,6 +25,10 @@
 
 #include "Debug.h"
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 static constexpr auto WIDTH = 640;
 static constexpr auto HEIGHT = 480;
 static constexpr auto SIZE_LOG = 50;
@@ -561,6 +565,11 @@ DFhackCExport command_result plugin_shutdown ( color_ostream &out )
         al_join_thread(stonesense_event_thread, NULL);
     }
     al_uninstall_system();
+#ifdef _WIN32
+    // Allegro registers its "ALEX" window class for the DF executable and never unregisters it. After this plugin
+    // is unloaded the class would still point into the unloaded allegro DLL, and the next Stonesense window would crash.
+    UnregisterClassW(L"ALEX", GetModuleHandleW(NULL));
+#endif
     return CR_OK;
 }
 
