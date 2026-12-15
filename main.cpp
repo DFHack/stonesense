@@ -61,6 +61,16 @@ unsigned int mouse_b;
 
 /// main thread of stonesense - handles events
 ALLEGRO_THREAD *stonesense_event_thread;
+
+bool suspendCoreUnlessStopping(std::optional<DFHack::ConditionalCoreSuspender> &suspend)
+{
+    // plugin_shutdown joins the event thread while DFHack holds the core, and the join sets its stop flag
+    while (!suspend.emplace())
+        if (stonesense_event_thread && al_get_thread_should_stop(stonesense_event_thread))
+            return false;
+    return true;
+}
+
 // the segment wrapper handles concurrency control
 bool redraw = true;
 

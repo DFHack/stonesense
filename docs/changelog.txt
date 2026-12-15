@@ -40,6 +40,7 @@ Template for new versions:
 ## New Features
 
 ## Fixes
+- `stonesense`: fixed a hang when unloading or reloading the plugin while the Stonesense window is open
 
 ## Misc Improvements
 

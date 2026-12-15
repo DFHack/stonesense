@@ -884,7 +884,9 @@ float clockToMs(float clockTicks) {
 
 void paintboard()
 {
-    DFHack::CoreSuspender suspend;
+    std::optional<DFHack::ConditionalCoreSuspender> suspend;
+    if (!suspendCoreUnlessStopping(suspend))
+        return;
 
     auto font = stonesenseState.font;
     auto fontHeight = al_get_font_line_height(font);
