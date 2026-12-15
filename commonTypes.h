@@ -6,6 +6,8 @@
 
 #include "common.h"
 #include "SpriteColors.h"
+
+#include "df/coord.h"
 #include "df/enabler.h"
 #include "df/graphic.h"
 
@@ -97,6 +99,7 @@ namespace
 
 struct OptCrd3D : public std::optional<Crd3D>
 {
+    using coord_t = decltype(df::coord::x);
     operator df::coord() const {
         return has_value() ? df::coord{ coord_t(value().x), coord_t(value().y), coord_t(value().z) } : df::coord{};
     }
