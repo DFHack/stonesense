@@ -884,7 +884,9 @@ float clockToMs(float clockTicks) {
 
 void paintboard()
 {
-    DFHack::CoreSuspender suspend;
+    std::optional<DFHack::ConditionalCoreSuspender> suspend;
+    if (!suspendCoreUnlessStopping(suspend))
+        return;
 
     auto font = stonesenseState.font;
     auto fontHeight = al_get_font_line_height(font);
@@ -1344,7 +1346,7 @@ void saveMegashot(bool tall)
             for(int i=0; i<numy; i++) {
                 stonesenseState.lift_segment_offscreen_x = startliftx - (TILEWIDTH/2)*i*movexy;
                 stonesenseState.lift_segment_offscreen_y = startlifty - (TILETOPHEIGHT/2)*i*moveyy;
-                for(int j=0; j<numx; j++) {
+                for(int j=0; j<numx && !stonesenseStopping(); j++) {
                     //read and draw each individual segment
                     read_segment(NULL);
                     stonesenseState.map_segment.lockDraw();
@@ -1365,7 +1367,8 @@ void saveMegashot(bool tall)
         }
 
 
-        al_save_bitmap(filename.string().c_str(), bigFile);
+        if (!stonesenseStopping())
+            al_save_bitmap(filename.string().c_str(), bigFile);
         al_set_target_bitmap(al_get_backbuffer(al_get_current_display()));
         timer = clock() - timer;
         PrintMessage("\tcreating screenshot took %.2fms\n", clockToMs(timer));

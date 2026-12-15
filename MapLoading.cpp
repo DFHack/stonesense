@@ -936,10 +936,12 @@ void read_segment( void *arg)
         return;
     }
     static bool firstLoad = 1;
-    stonesenseState.ssConfig.threadstarted = 1;
     WorldSegment* segment = NULL;
     {
-        DFHack::CoreSuspender suspend;
+        std::optional<DFHack::ConditionalCoreSuspender> suspend;
+        if (!suspendCoreUnlessStopping(suspend))
+            return;
+        stonesenseState.ssConfig.threadstarted = 1;
 
         auto& ssState = stonesenseState.ssState;
         //read cursor

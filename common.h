@@ -9,6 +9,7 @@
 #include <vector>
 #include <map>
 #include <memory>
+#include <optional>
 #include <stdint.h>
 
 // allegro also leaks stdint.h and some weird equivalent of it on windows. let's disable the copy leaked by dfhack.
@@ -162,6 +163,10 @@ void LogError(const char* msg, ...) Wformat(printf,1,2);
 void PrintMessage(const char* msg, ...) Wformat(printf,1,2);
 void LogVerbose(const char* msg, ...) Wformat(printf,1,2);
 void SetTitle(const char *format, ...) Wformat(printf,1,2);
+// true once plugin_shutdown is joining the event thread
+bool stonesenseStopping();
+// waits for the core like CoreSuspender, but gives up once stonesenseStopping()
+bool suspendCoreUnlessStopping(std::optional<DFHack::ConditionalCoreSuspender> &suspend);
 
 float clockToMs(float clockTicks);
 
