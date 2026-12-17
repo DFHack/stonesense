@@ -41,6 +41,9 @@ namespace {
 
 std::optional<std::string> trim_line(std::string line)
 {
+    if (line.starts_with("\xEF\xBB\xBF")) // skip a UTF-8 byte order mark
+        line.erase(0, 3);
+
     if (line.empty())
         return std::nullopt;
 

@@ -42,6 +42,7 @@ Template for new versions:
 ## Fixes
 - `stonesense`: fixed a hang when unloading or reloading the plugin while the Stonesense window is open
 - `stonesense`: fixed a crash when opening Stonesense again after the plugin was unloaded or reloaded
+- `stonesense`: a UTF-8 byte order mark at the start of ``init.txt``, ``keybinds.txt`` or a content ``index.txt`` no longer causes the first line to be ignored or misread
 
 ## Misc Improvements
 

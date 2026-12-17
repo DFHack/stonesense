@@ -203,6 +203,8 @@ bool ContentLoader::parseContentIndexFile( std::filesystem::path filepath )
     while ( !myfile.eof() ) {
 
         getline (myfile,line);
+        if (line.starts_with("\xEF\xBB\xBF")) // skip a UTF-8 byte order mark
+            line.erase(0, 3);
         if (line.empty())
             continue;
 
